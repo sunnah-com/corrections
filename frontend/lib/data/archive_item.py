@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Dict
+from typing import Dict, Optional
 
 
 class ArchiveItem:
@@ -15,7 +15,7 @@ class ArchiveItem:
         modified_by: str,
         corrected_val: str,
         is_approved: bool,
-        modified_on: str = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
+        modified_on: Optional[str] = None,
     ) -> None:
         self.queue = queue
         self.id = id
@@ -25,7 +25,11 @@ class ArchiveItem:
         self.comment = comment
         self.submitted_by = submitted_by
         self.modified_by = modified_by
-        self.modified_on = modified_on
+        self.modified_on = (
+            modified_on
+            if modified_on is not None
+            else datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+        )
         self.corrected_val = corrected_val
         self.is_approved = is_approved
 
